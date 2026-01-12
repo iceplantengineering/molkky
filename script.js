@@ -412,12 +412,16 @@ class MolkkyGame {
   drawGameField() {
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
-    // 背景
-    this.ctx.fillStyle = "#2ecc71";
+    // 背景 (CSSと合わせる)
+    const bgGradient = this.ctx.createRadialGradient(400, 300, 50, 400, 300, 500);
+    bgGradient.addColorStop(0, "#2ecc71");
+    bgGradient.addColorStop(0.5, "#27ae60");
+    bgGradient.addColorStop(1, "#1e8449");
+    this.ctx.fillStyle = bgGradient;
     this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
     // 投げるエリア
-    this.ctx.fillStyle = "#27ae60";
+    this.ctx.fillStyle = "rgba(0, 0, 0, 0.15)";
     this.ctx.fillRect(0, 500, this.canvas.width, 100);
 
     // 投げるエリアのラベル
